@@ -1,0 +1,48 @@
+version: 2
+project_name: graphene
+
+builds:
+  - id: graphene
+    main: ./cmd/graphene
+    binary: graphene
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: graphene-archive
+    ids:
+      - graphene
+    formats: ["tar.gz"]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: ["zip"]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+
+brews:
+  - name: graphene
+    ids:
+      - graphene-archive
+    repository:
+      owner: graphene-sh
+      name: homebrew-tap
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    homepage: "https://graphene.sh"
+    description: "Graphene CLI for GPU serverless workflows"
+    license: "Proprietary"
+    install: |
+      bin.install "graphene"
+    test: |
+      system "#{bin}/graphene", "run"
