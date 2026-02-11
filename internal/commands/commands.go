@@ -22,7 +22,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/graphene-sh/graphene/pkg/dockerparse"
+	"github.com/graphene-sh/cli/pkg/dockerparse"
 )
 
 const defaultControlPlaneURL = "https://api.graphene.sh"
